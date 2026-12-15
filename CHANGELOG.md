@@ -2,12 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [2.3.0] - 2026-12-15
 
 ### Changed
 
 - Ailloy 5.0.1. `mdeck ai config` asks plain questions, one line at a time, instead of opening a
   full-screen dashboard
+
+### Security
+
+- `zip` 9.9 (was 8.6) and updated dependencies close 23 published advisories. Some in `zip`
+  let a crafted extension pack write outside the folder it was unpacked to
 
 ## [2.2.0] - 2026-10-08
 
