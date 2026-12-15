@@ -37,8 +37,9 @@ fn lane_exhaustion_forces_detour() {
     ];
     let output = route_all_edges(&nodes, &edges, &config(3, 3));
     // First 3 should be direct routes.
-    for i in 0..3 {
-        match &output.results[i].1 {
+    assert!(output.results.len() >= 3);
+    for (i, result) in output.results.iter().enumerate().take(3) {
+        match &result.1 {
             super::super::types::RouteResult::Success(route) => {
                 // Should be a short direct route.
                 assert!(

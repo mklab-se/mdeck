@@ -235,19 +235,19 @@ impl Graph {
             }
             run
         };
-        for u in 0..self.adj.len() {
-            if self.adj[u].len() == 2 {
+        for (u, neighbours) in self.adj.iter().enumerate() {
+            if neighbours.len() == 2 {
                 continue;
             }
-            for &v in &self.adj[u] {
+            for &v in neighbours {
                 if !used.contains(&key(u, v)) {
                     runs.push(walk(u, v, &mut used));
                 }
             }
         }
         // what is left are loops of two-neighbour dots
-        for u in 0..self.adj.len() {
-            for &v in &self.adj[u] {
+        for (u, neighbours) in self.adj.iter().enumerate() {
+            for &v in neighbours {
                 if !used.contains(&key(u, v)) {
                     runs.push(walk(u, v, &mut used));
                 }

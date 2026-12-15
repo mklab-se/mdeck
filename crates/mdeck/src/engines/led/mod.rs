@@ -248,7 +248,7 @@ impl Led {
 
     /// The ambient zone: calm over the copy column and inside content frames.
     fn calm(&mut self, grid: &Grid, rect: Rect, stage: &Stage) {
-        for i in 0..grid.len() {
+        for (i, zone) in self.zone.iter_mut().enumerate().take(grid.len()) {
             let p = grid.centre(i);
             let x = (p.x - rect.left()) / rect.width();
             let y = (p.y - rect.top()) / rect.height();
@@ -267,7 +267,7 @@ impl Led {
                     z = 0.0;
                 }
             }
-            self.zone[i] = z;
+            *zone = z;
         }
     }
 
